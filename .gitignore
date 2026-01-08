@@ -4,4 +4,6 @@ client/dist
 .DS_Store
 client/src/proto/generated.js
 client/src/proto/generated.d.ts
-
+venv/
+__pycache__/
+.env

@@ -1,0 +1,26 @@
+syntax = "proto3";
+package videosdk;
+
+enum MessageType {
+  UNKNOWN = 0;
+  MEETING_METHOD = 1;
+  MEETING_METHOD_RESPONSE = 2;
+  MEETING_EVENT = 3;
+  PARTICIPANT_METHOD = 4;
+  PARTICIPANT_METHOD_RESPONSE = 5;
+  PARTICIPANT_EVENT = 6;
+  VIDEO_FRAME = 7;
+  AUDIO_FRAME = 8;
+  PIPE_HANDSHAKE = 9;
+}
+
+enum PipeType {
+  PIPE_CONTROL = 0;
+  PIPE_AUDIO = 1;
+  PIPE_VIDEO = 2;
+}
+
+message PipeHandshake {
+  string session_id = 1;
+  PipeType pipe_type = 2;
+}

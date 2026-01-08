@@ -1,0 +1,10 @@
+syntax = "proto3";
+package videosdk;
+
+message ParticipantEvent {
+  string event = 1;
+  string participant_id = 2;
+  string display_name = 3;
+  string kind = 4;
+  bool is_local = 5;
+}

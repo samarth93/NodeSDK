@@ -1,0 +1,26 @@
+{
+    "name": "videosdk",
+    "version": "1.0.0",
+    "main": "client/dist/index.js",
+    "types": "client/dist/index.d.ts",
+    "files": [
+        "client/dist",
+        "server",
+        "proto"
+    ],
+    "scripts": {
+        "build": "npm run proto && tsc && npm run copy-proto",
+        "proto": "pbjs -t static-module -w commonjs -o client/src/proto/generated.js proto/*.proto && pbts -o client/src/proto/generated.d.ts client/src/proto/generated.js",
+        "copy-proto": "mkdir -p client/dist/proto && cp client/src/proto/generated.* client/dist/proto/ && cp client/src/audio-worker.js client/src/video-worker.js client/dist/",
+        "postinstall": "python3.11 -m venv server/venv && server/venv/bin/python3 -m pip install --upgrade pip setuptools wheel && server/venv/bin/pip install -r server/requirements.txt",
+        "prepare": "npm run build"
+    },
+    "dependencies": {
+        "protobufjs": "^7.2.5"
+    },
+    "devDependencies": {
+        "@types/node": "^20.10.0",
+        "protobufjs-cli": "^1.1.2",
+        "typescript": "^5.3.0"
+    }
+}

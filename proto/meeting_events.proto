@@ -1,0 +1,13 @@
+syntax = "proto3";
+package videosdk;
+
+message MeetingEvent {
+  string event = 1;
+  string meeting_id = 2;
+  string participant_id = 3;
+  string display_name = 4;
+  string kind = 5;
+  string status = 6;
+  string message = 7;
+  bool is_local = 8;
+}

@@ -1,0 +1,23 @@
+syntax = "proto3";
+package videosdk;
+
+message JoinRequest {
+  string meeting_id = 1;
+  string token = 2;
+  string name = 3;
+  bool mic_enabled = 4;
+  bool webcam_enabled = 5;
+}
+
+message MeetingMethod {
+  string request_id = 1;
+  string method = 2;
+  JoinRequest join = 3;
+  string participant_id = 4;
+}
+
+message MeetingMethodResponse {
+  string request_id = 1;
+  bool success = 2;
+  string error = 3;
+}

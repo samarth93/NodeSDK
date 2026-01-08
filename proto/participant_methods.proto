@@ -1,0 +1,15 @@
+syntax = "proto3";
+package videosdk;
+
+message ParticipantMethod {
+  string request_id = 1;
+  string method = 2;
+  string participant_id = 3;
+  string quality = 4;
+}
+
+message ParticipantMethodResponse {
+  string request_id = 1;
+  bool success = 2;
+  string error = 3;
+}

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NodeSDK Test Client</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="/socket.io/socket.io.js"></script>
+</head>
+
+<body>
+    <div class="container">
+        <h1>NodeSDK Test Console</h1>
+
+        <div id="join-form" class="card">
+            <h3>Join Configuration</h3>
+            <div class="input-group">
+                <input type="text" id="token" placeholder="VideoSDK Token" />
+                <input type="text" id="meetingId" placeholder="Meeting ID" />
+                <input type="text" id="name" placeholder="Your Name" />
+            </div>
+            <div class="checkbox-group">
+                <label><input type="checkbox" id="mic-config" checked> Enable Mic</label>
+                <label><input type="checkbox" id="cam-config" checked> Enable Webcam</label>
+            </div>
+            <button onclick="joinMeeting()" class="btn-primary">Join Meeting</button>
+        </div>
+
+        <div id="controls" class="card hidden">
+            <h3>Controls</h3>
+            <div class="btn-row">
+                <button onclick="toggleMic()" id="btn-mic" class="active">Mic: ON</button>
+                <button onclick="toggleCam()" id="btn-cam" class="active">Cam: ON</button>
+                <button onclick="leaveMeeting()" class="btn-warn">Leave</button>
+                <button onclick="endMeeting()" class="btn-danger">End Meeting</button>
+                <button onclick="toggleRec()" id="btn-rec">Start Recording</button>
+            </div>
+        </div>
+
+        <div id="video-grid" class="video-grid">
+            <div class="video-card">
+                <h4>Local Stream</h4>
+                <video id="local-video" autoplay playsinline muted></video>
+                <canvas id="local-canvas" style="display: none;"></canvas>
+            </div>
+        </div>
+
+        <div class="logs">
+            <h4>Event Logs</h4>
+            <div id="log-container"></div>
+        </div>
+    </div>
+    <script src="client.js"></script>
+</body>
+
+</html>
